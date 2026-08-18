@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>三维太阳系 · Solar System</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="space"></canvas>
+  <div id="labels"></div>
+
+  <div id="boot">
+    <div class="boot-inner">
+      <span class="pulse"></span>
+      <div>
+        <strong>正在点亮太阳系</strong>
+        <em>Igniting the Solar System</em>
+        <p id="boot-text">生成行星纹理与轨道… / Painting worlds and orbits…</p>
+      </div>
+    </div>
+  </div>
+
+  <header class="hud top">
+    <div class="brand">
+      <span class="pulse"></span>
+      <div>
+        <h1>三维太阳系 <span>Solar System</span></h1>
+        <p>拖动旋转 · 滚轮缩放 · 点击行星对焦<br />Drag to orbit · Scroll to zoom · Click to focus</p>
+      </div>
+    </div>
+
+    <div class="controls">
+      <label class="speed">
+        <span class="bi">
+          <b>模拟速度</b>
+          <i>Simulation Speed</i>
+        </span>
+        <input id="speed" type="range" min="0" max="240" value="16" step="1" />
+        <strong id="speed-label">16 日/秒 · d/s</strong>
+      </label>
+      <div class="presets" id="presets">
+        <button type="button" data-speed="0">暂停 Pause</button>
+        <button type="button" data-speed="1">慢 Slow</button>
+        <button type="button" data-speed="16" class="on">中 Mid</button>
+        <button type="button" data-speed="80">快 Fast</button>
+        <button type="button" data-speed="240">极 Max</button>
+      </div>
+      <button type="button" class="btn" id="pause-all">
+        <b>全部暂停</b><i>Pause All</i>
+      </button>
+      <label class="toggle">
+        <input id="show-labels" type="checkbox" checked />
+        <span class="bi"><b>名称标签</b><i>Labels</i></span>
+      </label>
+      <label class="toggle">
+        <input id="show-orbits" type="checkbox" checked />
+        <span class="bi"><b>轨道轨迹</b><i>Orbits</i></span>
+      </label>
+      <button type="button" class="btn ghost" id="reset-view">
+        <b>复位视角</b><i>Reset View</i>
+      </button>
+    </div>
+  </header>
+
+  <aside class="hud list">
+    <h2>天体列表 <span>Bodies</span></h2>
+    <p class="hint">点名称对焦镜头；右侧按钮单独暂停该天体公转与自转。<br />Click a name to focus. Use the side button to pause that body only.</p>
+    <ul id="bodies"></ul>
+  </aside>
+
+  <aside class="hud card" id="card">
+    <div class="card-head">
+      <div>
+        <p class="kicker" id="card-type">恒星 / Star</p>
+        <h2 id="card-title">太阳 <span>Sun</span></h2>
+      </div>
+      <button id="card-close" type="button" aria-label="关闭 Close">×</button>
+    </div>
+    <dl class="facts" id="card-facts"></dl>
+    <p class="desc" id="card-desc"></p>
+    <p class="desc en" id="card-desc-en"></p>
+    <div class="card-actions">
+      <button type="button" class="btn" id="card-pause">
+        <b>暂停此天体</b><i>Pause Body</i>
+      </button>
+      <button type="button" class="btn ghost" id="card-focus">
+        <b>镜头对焦</b><i>Focus Camera</i>
+      </button>
+    </div>
+  </aside>
+
+  <footer class="hud status">
+    <span id="time-status">模拟时间 Simulation +0.0 年 yr</span>
+    <span id="focus-status">已对焦 Focus · 太阳 Sun</span>
+    <span id="hint-status">空格暂停 · Esc 复位 · 0–9 对焦</span>
+  </footer>
+
+  <script src="vendor/three.r160.min.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
